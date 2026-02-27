@@ -5,76 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pa sumerce mamasota:3</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
-
 <style>
 body{
     margin:0;
     padding:0;
     height:100vh;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    background: linear-gradient(135deg, #ff4d6d, #ff99ac);
     display:flex;
     justify-content:center;
     align-items:center;
     overflow:hidden;
-    font-family: 'Dancing Script', cursive;
+    font-family: 'Arial', sans-serif;
     text-align:center;
     color:white;
-    transition: background 3s ease;
-}
-
-.sunset{
-    background: linear-gradient(135deg, #ff9966, #ff5e62, #f9d423);
 }
 
 .container{
     z-index:2;
     animation: fadeIn 2s ease-in-out;
-    padding:25px;
-    max-width:700px;
+    padding:20px;
 }
 
 h1{
-    font-size:65px;
+    font-size:60px;
     margin-bottom:10px;
-    text-shadow:0 0 25px rgba(255,255,255,0.8);
+    text-shadow:0 0 25px rgba(255,255,255,0.9);
 }
 
 h2{
     font-weight:normal;
     margin-bottom:25px;
-    font-size:28px;
 }
 
 button{
     padding:15px 30px;
-    font-size:20px;
+    font-size:18px;
     border:none;
     border-radius:30px;
     cursor:pointer;
     background:white;
-    color:#ff5e62;
+    color:#ff4d6d;
     transition:0.3s;
-    font-family: 'Dancing Script', cursive;
 }
 
 button:hover{
     transform:scale(1.1);
-    background:#fff0f3;
+    background:#ffe3ec;
 }
 
 #mensaje{
     margin-top:20px;
-    font-size:24px;
-    line-height:1.7;
+    font-size:20px;
+    max-width:600px;
     display:none;
+    line-height:1.6;
     white-space:pre-line;
     opacity:0;
 }
 
 #atardecer{
-    margin-top:30px;
-    font-size:70px;
+    margin-top:25px;
+    font-size:50px;
     opacity:0;
 }
 
@@ -83,7 +74,7 @@ button:hover{
 .float{
     position:absolute;
     bottom:-20px;
-    animation: floatUp 8s linear infinite;
+    animation: floatUp 7s linear infinite;
 }
 
 @keyframes floatUp{
@@ -107,10 +98,10 @@ button:hover{
 <body>
 
 <div class="container">
-    <h1>TE AMO MAMACITA</h1>
+    <h1>TE AMO MAMACITA :3</h1>
     <h2>Para Yane ☕🍃</h2>
 
-    <button onclick="mostrarMensaje()">no se me vaya a enamorar jsjsjs</button>
+    <button onclick="mostrarMensaje()">no se me vaya a enamorar jsjsjs💌</button>
 
     <div id="mensaje">
 Por ti me rompo y me reconstruyo,
@@ -151,6 +142,7 @@ y decide no soltarlo jamás.
     </div>
 
     <div id="atardecer">🌅</div>
+
 </div>
 
 <script>
@@ -168,13 +160,12 @@ function mostrarMensaje(){
     setTimeout(function(){
         atardecer.style.transition="opacity 3s";
         atardecer.style.opacity="1";
-        document.body.classList.add("sunset");
     },3000);
 
     document.querySelector("button").style.display="none";
 }
 
-// ☕ y 🍃 flotando
+// Solo ☕ y 🍃 flotando
 const emojis = ["☕️","🍃"];
 
 setInterval(function(){
@@ -182,13 +173,13 @@ setInterval(function(){
     item.className="float";
     item.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
     item.style.left=Math.random()*100+"vw";
-    item.style.fontSize=(Math.random()*28+18)+"px";
+    item.style.fontSize=(Math.random()*25+20)+"px";
     document.body.appendChild(item);
 
     setTimeout(function(){
         item.remove();
-    },8000);
-},700);
+    },7000);
+},600);
 </script>
 
 </body>
