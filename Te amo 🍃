@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pa sumerce mamasota:3</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family: 'Dancing Script', cursive;
+    text-align:center;
+    color:white;
+    transition: background 3s ease;
+}
+
+.sunset{
+    background: linear-gradient(135deg, #ff9966, #ff5e62, #f9d423);
+}
+
+.container{
+    z-index:2;
+    animation: fadeIn 2s ease-in-out;
+    padding:25px;
+    max-width:700px;
+}
+
+h1{
+    font-size:65px;
+    margin-bottom:10px;
+    text-shadow:0 0 25px rgba(255,255,255,0.8);
+}
+
+h2{
+    font-weight:normal;
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:white;
+    color:#ff5e62;
+    transition:0.3s;
+    font-family: 'Dancing Script', cursive;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#fff0f3;
+}
+
+#mensaje{
+    margin-top:20px;
+    font-size:24px;
+    line-height:1.7;
+    display:none;
+    white-space:pre-line;
+    opacity:0;
+}
+
+#atardecer{
+    margin-top:30px;
+    font-size:70px;
+    opacity:0;
+}
+
+/* Emojis flotando */
+
+.float{
+    position:absolute;
+    bottom:-20px;
+    animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>TE AMO MAMACITA</h1>
+    <h2>Para Yane ☕🍃</h2>
+
+    <button onclick="mostrarMensaje()">no se me vaya a enamorar jsjsjs</button>
+
+    <div id="mensaje">
+Por ti me rompo y me reconstruyo,
+me hago fuerte y vulnerable al mismo tiempo.
+Si el mundo se pone en tu contra,
+yo me pongo de tu lado sin pensarlo.
+Por ti dejo el miedo,
+dejo el orgullo,
+dejo todo lo que no sea amarte.
+No eres una opción en mi vida,
+eres la razón por la que late.
+A veces crees que no te pienso,
+pero no sabes que te llevo en cada segundo,
+que mientras sonrío por fuera
+por dentro estoy imaginando la próxima vez
+que mis labios encuentren los tuyos.
+Le hablo a la luna cuando no estás,
+le pido que te abrace por mí,
+porque hay noches en que la distancia pesa
+y los días sin ti se sienten eternos.
+Caminé perdido tantas veces,
+sin rumbo, sin destino,
+hasta que tus ojos chocaron con los míos
+y todo tuvo sentido.
+Desde ese instante entendí
+que no quiero medias historias,
+no quiero amores tibios,
+no quiero intentos a medias.
+Te quiero a ti.
+Con tus miedos.
+Con tus dudas.
+Con tu risa que me desarma.
+Y si me enamoro,
+créeme que me enamoro completo,
+sin frenos, sin reservas,
+como quien encuentra el amor
+y decide no soltarlo jamás.
+    </div>
+
+    <div id="atardecer">🌅</div>
+</div>
+
+<script>
+function mostrarMensaje(){
+    let mensaje = document.getElementById("mensaje");
+    let atardecer = document.getElementById("atardecer");
+
+    mensaje.style.display="block";
+    
+    setTimeout(function(){
+        mensaje.style.transition="opacity 2s";
+        mensaje.style.opacity="1";
+    },100);
+
+    setTimeout(function(){
+        atardecer.style.transition="opacity 3s";
+        atardecer.style.opacity="1";
+        document.body.classList.add("sunset");
+    },3000);
+
+    document.querySelector("button").style.display="none";
+}
+
+// ☕ y 🍃 flotando
+const emojis = ["☕️","🍃"];
+
+setInterval(function(){
+    let item = document.createElement("div");
+    item.className="float";
+    item.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    item.style.left=Math.random()*100+"vw";
+    item.style.fontSize=(Math.random()*28+18)+"px";
+    document.body.appendChild(item);
+
+    setTimeout(function(){
+        item.remove();
+    },8000);
+},700);
+</script>
+
+</body>
+</html>
